@@ -1,0 +1,206 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f9;
+}
+
+/* LOGIN PAGE */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #0b4f8a;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+}
+
+.login-box h2 {
+    margin-top: 0;
+    color: #0b4f8a;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background-color: #0b4f8a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* SIDEBAR LAYOUT */
+#mainPage {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #0b4f8a;
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.sidebar button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-bottom: 8px;
+}
+
+.sidebar button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar .logout-btn {
+    background-color: #d9534f;
+    margin-top: auto;
+}
+
+/* CONTENT AREA */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+}
+
+.section {
+    display: none;
+}
+
+/* DASHBOARD */
+.dash-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+/* FORMS */
+.form-box {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 500px;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+.form-box label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-box input, .form-box select, #searchBox {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-group {
+    margin-top: 20px;
+}
+
+.btn-group button {
+    padding: 10px 15px;
+    background-color: #0b4f8a;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+/* TC SPECIFIC COLOR STYLE */
+.tc-card {
+    background-color: #eef8ce !important; /* Yellow-Green combination color ONLY for TC */
+    border: 2px solid #1e5631 !important;
+}
+
+/* OTHER CERTIFICATES STYLE */
+.other-cert-card {
+    background-color: #ffffff !important;
+    border: 2px solid #0b4f8a !important;
+}
+
+/* TABLE */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #0b4f8a;
+    color: white;
+}
+
+/* PRINT COLOR FIX - ప్రింట్ తీసేటప్పుడు కలర్ రావడం కోసం ఇక్కడి కోడ్ పని చేస్తుంది */
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .tc-card {
+        background-color: #eef8ce !important;
+        border: 2px solid #1e5631 !important;
+    }
+    .other-cert-card {
+        background-color: #ffffff !important;
+        border: 2px solid #0b4f8a !important;
+    }
+}

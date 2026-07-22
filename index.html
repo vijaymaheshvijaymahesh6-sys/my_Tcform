@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Certificate System</title>
+    <link rel="stylesheet" href="tc.css">
+</head>
+<body>
+
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h2>TC Management System</h2>
+            <p>Admin Login</p>
+            <input type="text" id="username" placeholder="Username"><br>
+            <input type="password" id="password" placeholder="Password"><br>
+            <button onclick="login()">Login</button>
+        </div>
+    </div>
+
+    <div id="mainPage" style="display:none;">
+
+        <div class="sidebar">
+            <h2>TC System</h2>
+            <button onclick="showSection('dashboard')">🏠 Dashboard</button>
+            <button onclick="showSection('add')">👤 Add Student</button>
+            <button onclick="showSection('generate')">📄 Transfer Certificate</button>
+            <button onclick="showSection('study')">📜 Study Certificate</button>
+            <button onclick="showSection('conductSection')">📑 Conduct Certificate</button>
+            <button onclick="showSection('records')">📊 Records</button>
+            <button onclick="logout()" class="logout-btn">🚪 Logout</button>
+        </div>
+
+        <div class="content">
+
+            <div id="dashboard" class="section">
+                <h2>Dashboard</h2>
+                <div class="dash-cards">
+                    <div class="card">
+                        <span class="icon">🎓</span>
+                        <h3>Students</h3>
+                        <h2 id="studentCount">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div id="add" class="section">
+                <h2>Add Student</h2>
+                <div class="form-box">
+                    <label>Student Name</label>
+                    <input type="text" id="name" placeholder="Enter Student Name">
+
+                    <label>Roll Number</label>
+                    <input type="text" id="roll" placeholder="Enter Roll Number">
+
+                    <label>Course</label>
+                    <input type="text" id="course" placeholder="Enter Course">
+
+                    <label>Department</label>
+                    <input type="text" id="department" placeholder="Enter Department">
+
+                    <label>Admission Date</label>
+                    <input type="date" id="admission">
+
+                    <label>Leaving Date</label>
+                    <input type="date" id="leaving">
+
+                    <label>Reason For Leaving</label>
+                    <input type="text" id="reason" placeholder="Reason">
+
+                    <label>Conduct</label>
+                    <input type="text" id="conduct" placeholder="e.g. Good / Very Good">
+
+                    <div class="btn-group">
+                        <button onclick="addStudent()">Save Student</button>
+                        <button onclick="clearForm()" class="clear-btn">Clear</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="generate" class="section">
+                <h2>Transfer Certificate</h2>
+                <div class="form-box">
+                    <label>Select Student</label>
+                    <select id="tcSelect">
+                        <option value="">Select Student</option>
+                    </select>
+                    <div class="btn-group">
+                        <button onclick="generateTC()">Generate TC</button>
+                        <button onclick="printPDF()">Print / Download PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="study" class="section">
+                <h2>Study Certificate</h2>
+                <div class="form-box">
+                    <label>Select Student</label>
+                    <select id="studySelect">
+                        <option value="">Select Student</option>
+                    </select>
+                    <div class="btn-group">
+                        <button onclick="generateStudy()">Generate Study Certificate</button>
+                        <button onclick="printPDF()">Print / Download PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="conductSection" class="section">
+                <h2>Conduct Certificate</h2>
+                <div class="form-box">
+                    <label>Select Student</label>
+                    <select id="conductSelect">
+                        <option value="">Select Student</option>
+                    </select>
+                    <div class="btn-group">
+                        <button onclick="generateConduct()">Generate Conduct Certificate</button>
+                        <button onclick="printPDF()">Print / Download PDF</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="records" class="section">
+                <h2>Student Records</h2>
+                <input type="text" id="searchBox" placeholder="Search by Name or Roll Number..." onkeyup="searchRecords()">
+                <br><br>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll No</th>
+                            <th>Course</th>
+                            <th>Department</th>
+                            <th>Admission Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordList"></tbody>
+                </table>
+            </div>
+
+            <div id="certificate"></div>
+
+        </div>
+    </div>
+
+    <script src="tc.js"></script>
+</body>
+</html>
